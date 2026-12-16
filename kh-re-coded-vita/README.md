@@ -8,11 +8,10 @@ your own cartridge dump at runtime.
 
 ## Install on PS Vita
 
-This source tree is version 1.0.1. It accepts any SHA-1 hash for the EU
-`BK9P` dump, and adds data mods, offline Avatar Tag cards, and a fix for the
-mod loader lock that blocked the first read of a modded file.
-See the [1.0.1 release notes](docs/releases/v1.0.1.md), the
-[1.0.0 release notes](docs/releases/v1.0.0.md),
+This source tree is version 1.0.0. It loads any `coded.nds` file without size,
+game code, or hash checks, and adds data mods, offline Avatar Tag cards, and a
+fix for the mod loader lock that blocked the first read of a modded file.
+See the [1.0.0 release notes](docs/releases/v1.0.0.md),
 the [0.9.0 release notes](docs/releases/v0.9.0.md), the
 [0.8.0 release notes](docs/releases/v0.8.0.md), and the
 [0.7.0 release notes](docs/releases/v0.7.0.md).
@@ -21,9 +20,9 @@ the [0.9.0 release notes](docs/releases/v0.9.0.md), the
    (`libshacccg.suprx`). Follow the [vitaGL setup instructions](https://github.com/Rinnegatamante/vitaGL#prerequisites).
 2. Copy `recoded_v<version>.vpk` to the Vita over USB or FTP. Open the file in
    VitaShell to install it. If you need a VPK, see [Build the VPK](#build-the-vpk).
-3. Create `ux0:data/khrecoded/` and copy your own full European Nintendo DS ROM
-   dump (256 MiB) into it as `coded.nds`. The cartridge code is `BK9P`. The port
-   checks the file size and game code only. Any SHA-1 hash is accepted.
+3. Create `ux0:data/khrecoded/` and copy your game dump into it as `coded.nds`.
+   The port loads any file there. It does not check the size, game code, or
+   SHA-1 hash.
 4. Launch **Kingdom Hearts RE:CODED - VITA REMIX** from the LiveArea bubble. Press
    **L + R + Select** to open the Port Menu.
 
@@ -123,11 +122,12 @@ follow the same overrides.
 
 ## Setup checks, crash reports, and save safety
 
-At boot the port checks `ux0:data/khrecoded/coded.nds`, the data folder and its
-write access, the shader compiler (`ur0:data/libshacccg.suprx` or
-`ux0:data/libshacccg.suprx`), and `config.ini`. The ROM check needs a full
-256 MiB `BK9P` dump. It does not check the SHA-1 hash. If a required item is missing,
-the port shows a text screen with the fix and exits before video starts. If
+At boot the port checks that `ux0:data/khrecoded/coded.nds` exists, checks the
+data folder and its write access, the shader compiler
+(`ur0:data/libshacccg.suprx` or `ux0:data/libshacccg.suprx`), and `config.ini`.
+It does not check the size, game code, or SHA-1 hash of `coded.nds`. If a
+required item is missing, the port shows a text screen with the fix and exits
+before video starts. If
 `config.ini` has malformed or out-of-range lines, a warning screen says how many
 lines were ignored and how to fix or delete the file, then continues with the
 loaded settings. The movie folder is optional. Open **System** > **Setup check**

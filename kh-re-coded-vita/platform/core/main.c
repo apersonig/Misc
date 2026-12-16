@@ -81,13 +81,7 @@ static void check_rom(void)
         return;
     case ROM_MISSING:
         fatal("Kingdom Hearts Re:coded ROM not found.\n\n"
-              "Copy your own dump of the European cartridge to\n" KH_ROM_PATH);
-        break;
-    case ROM_WRONG_SIZE:
-    case ROM_WRONG_GAME:
-        fatal("The file at " KH_ROM_PATH " is not the European\n"
-              "Kingdom Hearts Re:coded (BK9P) cartridge.\n\n"
-              "Use a full 256 MiB EU dump.");
+              "Copy your own coded.nds file to\n" KH_ROM_PATH);
         break;
     }
 }

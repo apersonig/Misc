@@ -4,19 +4,15 @@
 #include "hd_movie.h"
 #include "log.h"
 #include "paths.h"
-#include "rom.h"
 #include "save_file.h"
 #include "textscreen.h"
 
 #include <psp2/io/fcntl.h>
 #include <psp2/io/stat.h>
 #include <stdio.h>
-#include <string.h>
 
 enum {
     PROBE_MISSING = 0,
-    PROBE_SIZE,
-    PROBE_GAME,
     PROBE_FILE_OK,
 };
 
@@ -56,20 +52,7 @@ static int dir_writable(const char *path)
 
 static int probe_rom(const char *path)
 {
-    SceIoStat st;
-    if (sceIoGetstat(path, &st) < 0 || !SCE_S_ISREG(st.st_mode))
-        return PROBE_MISSING;
-    if ((uint64_t)st.st_size != ROM_EXPECTED_SIZE)
-        return PROBE_SIZE;
-    const SceUID fd = sceIoOpen(path, SCE_O_RDONLY, 0);
-    if (fd < 0)
-        return PROBE_MISSING;
-    uint8_t header[0x200];
-    const int got = sceIoRead(fd, header, sizeof(header));
-    sceIoClose(fd);
-    if (got < 0x10 || memcmp(header + 0x0c, ROM_GAMECODE, 4) != 0)
-        return PROBE_GAME;
-    return PROBE_FILE_OK;
+    return is_file(path) ? PROBE_FILE_OK : PROBE_MISSING;
 }
 
 void kh_setup_boot(int config_existed)
@@ -93,9 +76,7 @@ void kh_setup_boot(int config_existed)
     s_rom_verified = 0;
     LOG("setup: data folder %s, ROM %s, shader %s, config %s, movie folder %s",
         s_data_ok ? "OK" : "MISSING",
-        s_rom_probe == PROBE_FILE_OK ? "file OK (size and game code)" :
-        s_rom_probe == PROBE_MISSING ? "missing" :
-        s_rom_probe == PROBE_SIZE ? "wrong size" : "wrong game code",
+        s_rom_probe == PROBE_FILE_OK ? "file OK" : "missing",
         s_shader_ok ? s_shader_path : "MISSING (ur0:data/libshacccg.suprx)",
         !s_config_existed ? "created with defaults" : s_config_bad ? "has invalid settings" : "OK",
         s_movie_dir ? "found" : "not found (optional)");
@@ -151,16 +132,8 @@ void kh_setup_show_errors(void)
     }
     if (s_rom_probe != PROBE_FILE_OK) {
         kh_textscreen_text(0, row++, "ROM FILE", white);
-        if (s_rom_probe == PROBE_MISSING) {
-            kh_textscreen_text(0, row++, "  Missing: ux0:data/khrecoded/coded.nds", dim);
-            kh_textscreen_text(0, row++, "  Copy your own European Re:coded (BK9P) dump there.", dim);
-        } else if (s_rom_probe == PROBE_SIZE) {
-            kh_textscreen_text(0, row++, "  Wrong size: ux0:data/khrecoded/coded.nds", dim);
-            kh_textscreen_text(0, row++, "  Re-copy the full 256 MiB European cartridge dump.", dim);
-        } else {
-            kh_textscreen_text(0, row++, "  Not a European Re:coded (BK9P) dump.", dim);
-            kh_textscreen_text(0, row++, "  Replace ux0:data/khrecoded/coded.nds with the EU dump.", dim);
-        }
+        kh_textscreen_text(0, row++, "  Missing: ux0:data/khrecoded/coded.nds", dim);
+        kh_textscreen_text(0, row++, "  Copy any coded.nds file there.", dim);
         row++;
     }
     if (!s_shader_ok) {
@@ -190,10 +163,9 @@ int kh_setup_lines(char lines[][KH_SETUP_LINE], int max_lines)
     if (!s_data_ok)
         LINE("Folder ux0:data/khrecoded: MISSING or not writable");
     if (s_rom_probe != PROBE_FILE_OK)
-        LINE("ROM: %s", s_rom_probe == PROBE_MISSING ? "MISSING (coded.nds not found)" :
-             s_rom_probe == PROBE_SIZE ? "WRONG SIZE (expected 256 MiB)" : "WRONG GAME (need EU BK9P)");
+        LINE("ROM: MISSING (coded.nds not found)");
     else if (s_rom_verified)
-        LINE("ROM: OK (EU BK9P, 256 MiB, any SHA-1)");
+        LINE("ROM: OK (coded.nds loaded, any file accepted)");
     else
         LINE("ROM: file OK (not opened yet)");
     LINE("Shader compiler: %s", s_shader_ok ? "OK" : "MISSING (ur0:data/libshacccg.suprx)");

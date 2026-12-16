@@ -16,6 +16,7 @@ static SceUID s_fd = -1;
 static void ahead_start(const char *path);
 static SceUID s_lock = -1;
 static uint8_t s_header[0x200];
+static uint64_t s_rom_size;
 
 RomStatus rom_open(const char *path)
 {
@@ -25,23 +26,13 @@ RomStatus rom_open(const char *path)
         LOG("rom: %s not found", path);
         return ROM_MISSING;
     }
-    if ((uint64_t)st.st_size != ROM_EXPECTED_SIZE) {
-        LOG("rom: size %lld, expected %u", (long long)st.st_size, ROM_EXPECTED_SIZE);
-        sceIoClose(s_fd);
-        s_fd = -1;
-        return ROM_WRONG_SIZE;
-    }
+    s_rom_size = (uint64_t)st.st_size;
+    memset(s_header, 0, sizeof(s_header));
     sceIoPread(s_fd, s_header, sizeof(s_header), 0);
-    if (memcmp(s_header + 0x0c, ROM_GAMECODE, 4) != 0) {
-        LOG("rom: gamecode %.4s, expected %s", (const char *)s_header + 0x0c, ROM_GAMECODE);
-        sceIoClose(s_fd);
-        s_fd = -1;
-        return ROM_WRONG_GAME;
-    }
     s_lock = sceKernelCreateMutex("kh_rom", 0, 0, NULL);
     ahead_start(path);
-    LOG("rom: ok (%.12s %.4s, any SHA-1 accepted)", (const char *)s_header,
-        (const char *)s_header + 0x0c);
+    LOG("rom: ok (%s, %lld bytes, no size, game or hash check)", path,
+        (long long)st.st_size);
     return ROM_OK;
 }
 
@@ -138,7 +129,7 @@ static int block_victim(void)
 static void ahead_queue(uint32_t base)
 {
     int i;
-    if (s_sema < 0 || base >= ROM_EXPECTED_SIZE || block_find(base) >= 0 || s_q_len == QUEUE)
+    if (s_sema < 0 || (uint64_t)base >= s_rom_size || block_find(base) >= 0 || s_q_len == QUEUE)
         return;
     for (i = 0; i < s_q_len; i++)
         if (s_queue[(s_q_head + i) % QUEUE] == base)
@@ -311,10 +302,10 @@ int rom_read(uint32_t offset, void *dst, uint32_t size)
     const int mod_n = kh_mod_read(offset, dst, size);
     if (mod_n >= 0)
         return mod_n;
-    if (offset >= ROM_EXPECTED_SIZE)
+    if ((uint64_t)offset >= s_rom_size)
         return 0;
-    if (size > ROM_EXPECTED_SIZE - offset)
-        size = ROM_EXPECTED_SIZE - offset;
+    if ((uint64_t)size > s_rom_size - offset)
+        size = (uint32_t)(s_rom_size - offset);
     sceKernelLockMutex(s_lock, 1, NULL);
     s_stats.reads++;
     if (!s_stamp)

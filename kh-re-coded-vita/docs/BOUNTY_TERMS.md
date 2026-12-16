@@ -50,8 +50,9 @@ page names Re:coded; it does not list a separate "Reloaded" project.
   `tools/event_trigger_test/run.py` passed and verified the packaged `eboot.bin`.
   `tools/boot_emu/run.py` reached `NitroMain` with the earlier build of this
   dump and stopped at the instruction budget without an invalid access.
-- `tools/inspect_rom.py` accepts any full 256 MiB EU `BK9P` dump.
-  The port's ROM check accepts any SHA-1 hash.
+- `tools/inspect_rom.py` inspects any file with valid NitroFS header regions.
+  The port's ROM loader accepts any `coded.nds` file, with no size, game code,
+  or hash check.
 
 ## What was not checked
 

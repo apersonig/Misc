@@ -8,18 +8,12 @@
 
 #include <stdint.h>
 
-/* The EU dump the decomp is built against (gamecode BK9P). */
-#define ROM_EXPECTED_SIZE 0x10000000u
-#define ROM_GAMECODE "BK9P"
-
 typedef enum {
     ROM_OK = 0,
     ROM_MISSING,
-    ROM_WRONG_SIZE,
-    ROM_WRONG_GAME,
 } RomStatus;
 
-/* Opens the dump. Checks the size and the BK9P game code; any SHA-1 hash is accepted. */
+/* Opens the file at path. Any file is accepted; there is no size, game code or hash check. */
 RomStatus rom_open(const char *path);
 int rom_read(uint32_t offset, void *dst, uint32_t size);
 /* Bytes the reads see in place of the dump's at offset (the port's own changes to game data,
