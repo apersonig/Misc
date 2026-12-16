@@ -78,14 +78,6 @@ Restart the game after changing the icon style.
   recovery. Use **System** > **Backup save** and **Restore save** to copy
   `coded.sav` to `coded.sav.bak` and back.
 
-## Test mod for the 1.0.0 fix
-
-`MenuTest.zip` is a small test mod. Unzip it to `ux0:data/khrecoded/mods/` so
-the folder is `ux0:data/khrecoded/mods/MenuTest`. It replaces the title text,
-the pause menu text, and the save-select text with French text. Restart the
-game, then check that the title screen is in French and that the Avatar menu
-opens.
-
 ## Repository layout
 
 - [kh-re-coded-vita/](kh-re-coded-vita/) — the port source, build scripts,
