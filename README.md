@@ -2,7 +2,7 @@
 # Kingdom Hearts Re:coded for PS Vita
 
 This repository holds the native PS Vita port of *Kingdom Hearts Re:coded*
-(European Nintendo DS release), in [kh-re-coded-vita/](kh-re-coded-vita/).
+(Nintendo DS release), in [kh-re-coded-vita/](kh-re-coded-vita/).
 
 The port recompiles the ARM9 game code for the PS Vita. It provides a
 compatibility layer for DS graphics, audio, input, and cartridge access.
