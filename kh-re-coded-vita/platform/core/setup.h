@@ -13,7 +13,7 @@ void kh_setup_show_errors(void);
 /* Malformed config is a warning: tell the user how to fix it, then continue. */
 int kh_setup_has_warnings(void);
 void kh_setup_show_warnings(void);
-/* Called after rom_open() accepted the dump (including SHA-1). */
+/* Called after rom_open() accepted the dump. */
 void kh_setup_set_rom_ok(void);
 /* Status lines for the Port Menu setup screen. Returns the number written. */
 int kh_setup_lines(char lines[][KH_SETUP_LINE], int max_lines);

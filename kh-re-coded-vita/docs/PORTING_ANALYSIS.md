@@ -22,7 +22,7 @@ etapa. A própria documentação distingue reconstrução byte-exact e port para
 | Duas telas | Captura, alternância 3D, registros por quadro, layouts | Manter ambas. Não inferir cenas pelo número de overlay do Days. |
 | Composição | Anel de texturas, upload do contador só quando muda, filtros 2D | Implementação herdada; apresentação disponível no diagnóstico. |
 | Desempenho | 30 fps estáveis via swap interval; interpolação e resolução dinâmica | Manter 60 fps experimental/desligado. Medir novamente em cenas Re:coded; não transferir números de FPS do Days. |
-| ROM | Cache de 16 MiB, blocos 64 KiB, leitura antecipada | Leitor preservado; identidade BK9P e hash corretos. Dados em pasta própria. |
+| ROM | Cache de 16 MiB, blocos 64 KiB, leitura antecipada | Leitor preservado; identidade BK9P e tamanho corretos; qualquer SHA-1 é aceito. Dados em pasta própria. |
 | FS/overlays | NitroFS, overlays residentes, reset de DATA/BSS, construtores | Regenerar tabelas e relocações por banco do Re:coded. Não reaproveitar aliases/endereço de Days. |
 | Áudio | SSEQ, PCM/ADPCM/PSG, cache ADPCM, mixer por canal, saída Vita | Banco real está em `sd/sound_data.sdat`, e não `snd/`. Testes host com sequências reais já executados. Ponte PXI/ARM7 ainda não conectada ao jogo. |
 | Vídeo | Decoder portátil MobiClip e esperas sem busy-loop | Referência preservada. Days usa ov024; Re:coded tem código MobiClip em ov022 e wrappers em outros bancos. Adaptar contratos e validar vídeos. |

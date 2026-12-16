@@ -10,7 +10,10 @@ vitaGL draws the graphics on the Vita GPU. The port reads game data from your
 own cartridge dump at runtime. No game data or game code is stored in this
 repository.
 
-## Current version: 1.0
+## Current version: 1.0.1
+
+Version 1.0.1 accepts any full 256 MiB European (`BK9P`) `coded.nds` dump. It
+checks the file size and the game code only. It accepts any SHA-1 hash.
 
 Version 1.0.0 fixes a bug in the data mod loader. In 0.9.0, the loader created
 its file lock already locked. The first read of a modded file then blocked
@@ -27,13 +30,12 @@ text and Avatar menu work with data mods.
 1. Use a PS Vita with homebrew enabled and VitaShell. Set up the shader
    compiler (`libshacccg.suprx`). Follow the
    [vitaGL setup instructions](https://github.com/Rinnegatamante/vitaGL#prerequisites).
-2. Copy `recoded_v1.0.0.vpk` to the Vita over USB or FTP. Open the file in
+2. Copy `recoded_v1.0.1.vpk` to the Vita over USB or FTP. Open the file in
    VitaShell to install it.
-3. Create `ux0:data/khrecoded/`. Copy your own European Nintendo DS dump into
-   it as `coded.nds`. The cartridge code is `BK9P`. The reference dump has
-   SHA-1 `b9d45dcd654265fc7b8ba83f1bb3c15f011d6acf`. The port also accepts an
-   alternate full EU `BK9P` dump with SHA-1
-   `d04ed82a54a8f52f1f1b66705ba472a61fc794df`.
+3. Create `ux0:data/khrecoded/`. Copy your own full European Nintendo DS dump
+   (256 MiB) into it as `coded.nds`. The cartridge code is `BK9P`. The port
+   checks the file size and the game code. It accepts the dump with any SHA-1
+   hash.
 4. Launch **Kingdom Hearts RE:CODED - VITA REMIX** from the LiveArea bubble.
    Press **L + R + Select** to open the Port Menu.
 
@@ -64,9 +66,10 @@ Restart the game after changing the icon style.
   to `ux0:data/khrecoded/movie/`. The Port Menu has an **HD Theater** for the
   full 74-clip catalog.
 - **Setup checks and logs:** at boot the port checks the ROM, the data folder
-  and its write access, the shader compiler, and `config.ini`. Missing required
-  items show a text screen with the fix and exit before video starts. Open
-  **System** > **Setup check** to see the status.
+  and its write access, the shader compiler, and `config.ini`. The ROM check
+  needs a full 256 MiB `BK9P` file. It does not check the SHA-1 hash. Missing
+  required items show a text screen with the fix and exit before video starts.
+  Open **System** > **Setup check** to see the status.
 - **Crash reports:** a crash shows a text screen with the fault address,
   registers, and loaded overlays. This needs the optional `kubridge` kernel
   plugin. Logs are in `ux0:data/khrecoded/logs/`. Use **System** > **Export

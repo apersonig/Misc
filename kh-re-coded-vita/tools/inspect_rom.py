@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a user-supplied EU ROM and inspect NitroFS/overlay metadata, without extraction."""
+"""Check a user-supplied EU ROM (256 MiB, BK9P) and inspect NitroFS/overlay metadata, without extraction."""
 import argparse
 import hashlib
 import json
@@ -7,9 +7,6 @@ from pathlib import Path
 import struct
 
 ROOT=Path(__file__).resolve().parents[1]
-SHA1='b9d45dcd654265fc7b8ba83f1bb3c15f011d6acf'
-ALT_SHA1='d04ed82a54a8f52f1f1b66705ba472a61fc794df'
-ACCEPTED_SHA1=(SHA1,ALT_SHA1)
 
 def inspect(path):
     size=path.stat().st_size
@@ -23,7 +20,6 @@ def inspect(path):
             if not block: break
             sha.update(block)
         digest=sha.hexdigest()
-        if digest not in ACCEPTED_SHA1: raise ValueError('ROM SHA-1 mismatch')
         def region(offset):
             start,length=struct.unpack_from('<II',header,offset)
             if start+length>size: raise ValueError('Region outside ROM')

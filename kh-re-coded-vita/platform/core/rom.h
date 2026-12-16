@@ -9,9 +9,6 @@
 #include <stdint.h>
 
 /* The EU dump the decomp is built against (gamecode BK9P). */
-#define ROM_EXPECTED_SHA1 "b9d45dcd654265fc7b8ba83f1bb3c15f011d6acf"
-/* Alternate full EU BK9P dump accepted for testing. */
-#define ROM_ALT_SHA1 "d04ed82a54a8f52f1f1b66705ba472a61fc794df"
 #define ROM_EXPECTED_SIZE 0x10000000u
 #define ROM_GAMECODE "BK9P"
 
@@ -20,12 +17,10 @@ typedef enum {
     ROM_MISSING,
     ROM_WRONG_SIZE,
     ROM_WRONG_GAME,
-    ROM_WRONG_HASH,
 } RomStatus;
 
-/* progress(done, total) is called while hashing; it may be NULL. */
-RomStatus rom_open(const char *path, const char *stamp_path,
-                   void (*progress)(uint32_t done, uint32_t total));
+/* Opens the dump. Checks the size and the BK9P game code; any SHA-1 hash is accepted. */
+RomStatus rom_open(const char *path);
 int rom_read(uint32_t offset, void *dst, uint32_t size);
 /* Bytes the reads see in place of the dump's at offset (the port's own changes to game data,
  * such as the button icons of nitro/button_glyphs.c); the file itself is never written. Data

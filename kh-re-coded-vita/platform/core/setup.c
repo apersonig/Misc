@@ -93,7 +93,7 @@ void kh_setup_boot(int config_existed)
     s_rom_verified = 0;
     LOG("setup: data folder %s, ROM %s, shader %s, config %s, movie folder %s",
         s_data_ok ? "OK" : "MISSING",
-        s_rom_probe == PROBE_FILE_OK ? "file OK (hash checked after video init)" :
+        s_rom_probe == PROBE_FILE_OK ? "file OK (size and game code)" :
         s_rom_probe == PROBE_MISSING ? "missing" :
         s_rom_probe == PROBE_SIZE ? "wrong size" : "wrong game code",
         s_shader_ok ? s_shader_path : "MISSING (ur0:data/libshacccg.suprx)",
@@ -193,9 +193,9 @@ int kh_setup_lines(char lines[][KH_SETUP_LINE], int max_lines)
         LINE("ROM: %s", s_rom_probe == PROBE_MISSING ? "MISSING (coded.nds not found)" :
              s_rom_probe == PROBE_SIZE ? "WRONG SIZE (expected 256 MiB)" : "WRONG GAME (need EU BK9P)");
     else if (s_rom_verified)
-        LINE("ROM: OK (EU BK9P, SHA-1 accepted)");
+        LINE("ROM: OK (EU BK9P, 256 MiB, any SHA-1)");
     else
-        LINE("ROM: file OK (SHA-1 not checked yet)");
+        LINE("ROM: file OK (not opened yet)");
     LINE("Shader compiler: %s", s_shader_ok ? "OK" : "MISSING (ur0:data/libshacccg.suprx)");
     if (s_shader_ok)
         LINE("  %.58s", s_shader_path);

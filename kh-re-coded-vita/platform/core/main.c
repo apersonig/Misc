@@ -1,6 +1,6 @@
 /* Port entry point: bring up the Vita side, check the user's ROM, then hand over to the game.
  *
- * Until the decomp is linked in (KH_WITH_GAME), the shell boots, verifies the dump and shows
+ * Until the decomp is linked in (KH_WITH_GAME), the shell boots, checks the dump and shows
  * a diagnostic screen: the ROM header and the controls, so the install can be tested alone. */
 #include "fault.h"
 #include "boot_trace.h"
@@ -65,16 +65,6 @@ static void bar(uint32_t *fb, int y0, int y1, int x1, uint32_t rgba)
             fb[y * DS_SCREEN_W + x] = rgba;
 }
 
-/* SHA-1 progress: a bar on the top screen, redrawn every few MiB. */
-static void hash_progress(uint32_t done, uint32_t total)
-{
-    if ((done & 0x7fffff) != 0 && done != total)
-        return;
-    fill(s_top, 0xff201010);
-    bar(s_top, 88, 104, 16 + (int)((uint64_t)(DS_SCREEN_W - 32) * done / total), 0xffe0c080);
-    video_present(s_top, NULL);
-}
-
 static void fatal(const char *text)
 {
     LOG("fatal: %s", text);
@@ -85,7 +75,7 @@ static void fatal(const char *text)
 
 static void check_rom(void)
 {
-    switch (rom_open(KH_ROM_PATH, KH_ROM_STAMP, hash_progress)) {
+    switch (rom_open(KH_ROM_PATH)) {
     case ROM_OK:
         kh_setup_set_rom_ok();
         return;
@@ -96,11 +86,8 @@ static void check_rom(void)
     case ROM_WRONG_SIZE:
     case ROM_WRONG_GAME:
         fatal("The file at " KH_ROM_PATH " is not the European\n"
-              "Kingdom Hearts Re:coded (BK9P) cartridge.");
-        break;
-    case ROM_WRONG_HASH:
-        fatal("The ROM at " KH_ROM_PATH " does not match a supported dump\n"
-              "(SHA-1 " ROM_EXPECTED_SHA1 " or " ROM_ALT_SHA1 ").\n\nRe-dump the European cartridge.");
+              "Kingdom Hearts Re:coded (BK9P) cartridge.\n\n"
+              "Use a full 256 MiB EU dump.");
         break;
     }
 }

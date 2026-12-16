@@ -50,8 +50,8 @@ page names Re:coded; it does not list a separate "Reloaded" project.
   `tools/event_trigger_test/run.py` passed and verified the packaged `eboot.bin`.
   `tools/boot_emu/run.py` reached `NitroMain` with the earlier build of this
   dump and stopped at the instruction budget without an invalid access.
-- `tools/inspect_rom.py` accepts both the reference dump and the alternate dump.
-  The port's ROM check accepts both hashes.
+- `tools/inspect_rom.py` accepts any full 256 MiB EU `BK9P` dump.
+  The port's ROM check accepts any SHA-1 hash.
 
 ## What was not checked
 
