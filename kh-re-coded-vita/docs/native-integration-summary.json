@@ -1,0 +1,1344 @@
+{
+  "status": "partial-native-link-not-bootable",
+  "compile_counts": {
+    "compiled": 11800,
+    "failed": 138,
+    "backend": 89,
+    "generated-bss": 279,
+    "non-c-pending": 24
+  },
+  "backend_errors": [],
+  "partial_link_returncode": 0,
+  "unresolved_count": 338,
+  "unresolved": [
+    "Actor_CaptureNodeMatrix",
+    "Actor_Draw",
+    "Actor_InitNodeCaptureCallback",
+    "AllocatorAllocForSDKHeap",
+    "AllocatorFreeForSDKHeap",
+    "CTRDGi_InitModuleInfo",
+    "ConfigureFieldBgLayers",
+    "Encryptor_DecryptFunction",
+    "Encryptor_DecryptionWrapperFragment",
+    "Encryptor_EncryptFunction",
+    "FX_MUL",
+    "GetBGExtPlttSlot_0202aef8",
+    "GetCharIndex1D",
+    "HandleSlotListInput",
+    "LoadBank",
+    "LoadSeq",
+    "LoadSeqArc",
+    "LoadWaveArc",
+    "MI_ReadUncompLZ8",
+    "MIi_CheckDma0SourceAddress",
+    "MSL_Sqrt",
+    "MobiClip_AudioTransformDecode",
+    "MobiClip_BlitRows",
+    "MobiClip_DeblockFrame",
+    "MobiClip_FastAudioDecode",
+    "MoviePlayer_SetupDisplay",
+    "NNS_G2dCharCanvasInitForOBJ1D",
+    "NNS_G2dMakeCellToOams",
+    "NNS_G3dGetCurrentMtx",
+    "NNS_GfdDumpFrmPlttVramManagerEx",
+    "NNS_GfdDumpFrmTexVramManager",
+    "NNS_GfdSetFrmPlttVramState",
+    "NNS_SndArcLoadBank",
+    "NNS_SndArcLoadSeq",
+    "NNS_SndArcLoadSeqArc",
+    "NNS_SndHandleReleaseSeq",
+    "NNS_SndHeapDestroy",
+    "NNS_SndPlayerSetAllocatableChannel",
+    "NNS_SndPlayerSetInitialVolume",
+    "NNSi_G3dFuncSbc_BB",
+    "NNSi_G3dFuncSbc_ENVMAP",
+    "NNSi_G3dFuncSbc_PRJMAP",
+    "OS_UnlockCartridge_0x02001704",
+    "OSi_DoBoot",
+    "OSi_ReloadRomData",
+    "OpenFileStream",
+    "OpenMessageWindowLayers",
+    "PM_DeletePostSleepCallback",
+    "PM_DeletePreSleepCallback",
+    "PM_SetBackLight",
+    "PMi_SetLED",
+    "PXIi_HandlerRecvFifoNotEmpty",
+    "PauseMenu_GetMode",
+    "RtcCommonCallback",
+    "RunEncrypted_Dummy_IsBad",
+    "RunEncrypted_Dummy_IsGood",
+    "RunEncrypted_Integrity_MACOwner_IsBad",
+    "RunEncrypted_Integrity_MACOwner_IsGood",
+    "RunEncrypted_Integrity_ROMTest_IsBad",
+    "RunEncrypted_Integrity_ROMTest_IsGood",
+    "RunEncrypted_MACOwner_IsBad",
+    "RunEncrypted_MACOwner_IsGood",
+    "RunEncrypted_ROMTest_IsBad",
+    "RunEncrypted_ROMTest_IsGood",
+    "RunEncrypted_ROMUtil_CRC32",
+    "SetModelMaterialPolygonId",
+    "StampContextDateTime",
+    "StartSoundStreamAtOffset",
+    "StrmCallback_2",
+    "StrmThread",
+    "WH_StateInStartScan",
+    "WM_StartMP",
+    "_Unwind_Backtrace",
+    "_Unwind_VRS_Get",
+    "__DSProt_DetectDummy",
+    "__DSProt_DetectEmulator",
+    "__DSProt_DetectFlashcart",
+    "__DSProt_DetectNotDummy",
+    "__DSProt_DetectNotEmulator",
+    "__DSProt_DetectNotFlashcart",
+    "__aeabi_d2lz",
+    "__aeabi_d2ulz",
+    "__aeabi_f2lz",
+    "__aeabi_idiv",
+    "__aeabi_idivmod",
+    "__aeabi_l2f",
+    "__aeabi_ldivmod",
+    "__aeabi_uidiv",
+    "__aeabi_uidivmod",
+    "__aeabi_ul2f",
+    "__aeabi_uldivmod",
+    "__aeabi_unwind_cpp_pr0",
+    "__aeabi_unwind_cpp_pr1",
+    "__assert_func",
+    "__emutls_get_address",
+    "__schedule_barrier",
+    "__sinit_ov104_020d2028",
+    "__sinit_ov104_020d25d0",
+    "__sinit_ov104_020d2958",
+    "__sinit_ov104_020d31fc",
+    "__sinit_ov104_020d36b4",
+    "_d2f",
+    "_dflt",
+    "_dsub",
+    "_fadd",
+    "_ffix",
+    "_fflt",
+    "_fmul",
+    "_fsub",
+    "_init",
+    "_ll_sdiv",
+    "_ll_udiv",
+    "_s32_div_f",
+    "_u32_div_f",
+    "_ull_mod",
+    "_vshKernelSearchModuleByName",
+    "calloc",
+    "ceil",
+    "data_0204c240",
+    "data_02053640",
+    "data_020536c0",
+    "data_02053740",
+    "data_02053780",
+    "data_02053800",
+    "data_02053900",
+    "data_02053980",
+    "data_020539c0",
+    "data_02053ac0",
+    "data_02053b40",
+    "data_02053b80",
+    "data_ov001_020a0101",
+    "data_ov002_0207f614",
+    "data_ov013_020749f4",
+    "data_ov013_02074a74",
+    "data_ov015_0207a40f",
+    "data_ov023_0208a784",
+    "eglSwapInterval",
+    "eu2_DrawTextAnchored",
+    "eu_data_ov014_0206f8e0",
+    "eu_data_ov093_020c3cd4",
+    "eu_data_ov093_020c3cf4",
+    "eu_data_ov093_020c3d14",
+    "eu_data_ov093_020c3d34",
+    "eu_data_ov093_020c3d54",
+    "eu_data_ov093_020c3d74",
+    "eu_data_ov093_020c3d94",
+    "eu_func_ov027_020b9098",
+    "fclose",
+    "fgetc",
+    "fgets",
+    "fopen",
+    "fprintf",
+    "fputc",
+    "fread",
+    "free",
+    "fseek",
+    "ftell",
+    "func_01ff88c4",
+    "func_01ff8ad8",
+    "func_01ff8dc8",
+    "func_020bd17c",
+    "func_020bd2a4",
+    "func_020cf02c",
+    "func_ov021_020a89c8",
+    "func_ov021_020a8cc0",
+    "fwrite",
+    "gFieldMenuFadeRamps",
+    "gMarkerResetConfig",
+    "gMovieDecodeTableBlob",
+    "gMovieDecoderCodeBlob",
+    "gMovieDecoderLookupTable",
+    "gPanelEntryStateHandler",
+    "gWirelessThemes",
+    "glActiveTexture",
+    "glAttachShader",
+    "glBindAttribLocation",
+    "glBindBuffer",
+    "glBindFramebuffer",
+    "glBindRenderbuffer",
+    "glBindTexture",
+    "glBlendFunc",
+    "glBlendFuncSeparate",
+    "glBufferData",
+    "glClear",
+    "glClearColor",
+    "glClearDepthf",
+    "glClearStencil",
+    "glColorMask",
+    "glCompileShader",
+    "glCreateProgram",
+    "glCreateShader",
+    "glDeleteFramebuffers",
+    "glDeleteProgram",
+    "glDeleteRenderbuffers",
+    "glDeleteShader",
+    "glDeleteTextures",
+    "glDepthFunc",
+    "glDepthMask",
+    "glDisable",
+    "glDisableVertexAttribArray",
+    "glDrawArrays",
+    "glDrawElements",
+    "glEnable",
+    "glEnableClientState",
+    "glEnableVertexAttribArray",
+    "glFinish",
+    "glFramebufferRenderbuffer",
+    "glFramebufferTexture2D",
+    "glGenBuffers",
+    "glGenFramebuffers",
+    "glGenRenderbuffers",
+    "glGenTextures",
+    "glGetProgramiv",
+    "glGetShaderInfoLog",
+    "glGetShaderiv",
+    "glGetUniformLocation",
+    "glLinkProgram",
+    "glLoadIdentity",
+    "glMatrixMode",
+    "glOrtho",
+    "glReadPixels",
+    "glRenderbufferStorage",
+    "glShaderBinary",
+    "glShaderSource",
+    "glStencilFunc",
+    "glStencilMask",
+    "glStencilOp",
+    "glTexCoordPointer",
+    "glTexImage2D",
+    "glTexParameteri",
+    "glTexSubImage2D",
+    "glUniform1f",
+    "glUniform1i",
+    "glUniform2f",
+    "glUniform3f",
+    "glUniform4f",
+    "glUseProgram",
+    "glVertexAttribPointer",
+    "glVertexPointer",
+    "glViewport",
+    "kh_button_glyphs_init",
+    "kh_button_glyphs_menu",
+    "kh_button_texture",
+    "kh_mobiclip_passes",
+    "kh_movie_presents",
+    "kh_ov_text_all_end",
+    "kh_vita_uncomp_done",
+    "kuKernelRegisterExceptionHandler",
+    "log10",
+    "lrint",
+    "malloc",
+    "memalign",
+    "memcmp",
+    "memcpy",
+    "memmove",
+    "memset",
+    "pow",
+    "realloc",
+    "sLnkTexBlockPool",
+    "sLnkTexCompressedUsedList",
+    "sLnkTexUsedList",
+    "sSha1PaddingZeros",
+    "sceAppMgrLoadExec",
+    "sceAppUtilInit",
+    "sceAudioOutOpenPort",
+    "sceAudioOutOutput",
+    "sceAudioOutSetVolume",
+    "sceClibMemset",
+    "sceCtrlPeekBufferPositive",
+    "sceCtrlSetSamplingMode",
+    "sceDisplayGetVcount",
+    "sceDisplayWaitVblankStart",
+    "sceIoClose",
+    "sceIoGetstat",
+    "sceIoLseek",
+    "sceIoMkdir",
+    "sceIoOpen",
+    "sceIoPread",
+    "sceIoRead",
+    "sceIoRemove",
+    "sceIoRename",
+    "sceIoSyncByFd",
+    "sceIoWrite",
+    "sceKernelAllocMemBlock",
+    "sceKernelChangeThreadCpuAffinityMask",
+    "sceKernelChangeThreadPriority",
+    "sceKernelClearEventFlag",
+    "sceKernelCreateCallback",
+    "sceKernelCreateEventFlag",
+    "sceKernelCreateMutex",
+    "sceKernelCreateSema",
+    "sceKernelCreateThread",
+    "sceKernelDelayThread",
+    "sceKernelDelayThreadCB",
+    "sceKernelDeleteSema",
+    "sceKernelExitDeleteThread",
+    "sceKernelExitProcess",
+    "sceKernelGetFreeMemorySize",
+    "sceKernelGetMemBlockBase",
+    "sceKernelGetProcessTimeWide",
+    "sceKernelGetThreadId",
+    "sceKernelGetThreadInfo",
+    "sceKernelLockMutex",
+    "sceKernelSetEventFlag",
+    "sceKernelSignalSema",
+    "sceKernelStartThread",
+    "sceKernelUnlockMutex",
+    "sceKernelWaitEventFlag",
+    "sceKernelWaitSema",
+    "sceMsgDialogGetStatus",
+    "sceMsgDialogInit",
+    "sceMsgDialogTerm",
+    "scePowerGetArmClockFrequency",
+    "scePowerGetBusClockFrequency",
+    "scePowerGetGpuClockFrequency",
+    "scePowerGetGpuXbarClockFrequency",
+    "scePowerRegisterCallback",
+    "scePowerSetArmClockFrequency",
+    "scePowerSetBusClockFrequency",
+    "scePowerSetGpuClockFrequency",
+    "scePowerSetGpuXbarClockFrequency",
+    "sceRtcGetCurrentClockLocalTime",
+    "sceRtcGetDayOfWeek",
+    "sceTouchPeek",
+    "sceTouchSetSamplingState",
+    "sin",
+    "snprintf",
+    "sprintf",
+    "sscanf",
+    "strdup",
+    "tanhf",
+    "ungetc",
+    "vglGetShaderBinary",
+    "vglInitExtended",
+    "vglMemFree",
+    "vglSetupRuntimeShaderCompiler",
+    "vglSwapBuffers",
+    "vsnprintf"
+  ],
+  "data_layout": {
+    "checked_pairs": 1609,
+    "matching_pairs": 1609,
+    "unplaced_pairs": 0,
+    "adjacency_differences": [],
+    "missing_names": [
+      {
+        "module": "main",
+        "section": ".data",
+        "name": "NNS_G3dAnmObjInitFuncArray_func"
+      },
+      {
+        "module": "main",
+        "section": ".data",
+        "name": "NNS_G3dAnmObjInitFuncArrayUnused"
+      },
+      {
+        "module": "main",
+        "section": ".data",
+        "name": "SDK_OVERLAY_DIGEST"
+      },
+      {
+        "module": "main",
+        "section": ".data",
+        "name": "SDK_OVERLAY_DIGEST_END"
+      },
+      {
+        "module": "main",
+        "section": ".data",
+        "name": "sOverlayDigestPadding"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "OSi_DeviceTypeTable"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "sSha1PaddingZeros"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_02053640"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_020536c0"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_02053740"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_02053780"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_02053800"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_02053900"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_02053980"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_020539c0"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_02053ac0"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_02053b40"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "data_02053b80"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "gCollisionTestSphereDispatch"
+      },
+      {
+        "module": "main",
+        "section": ".rodata",
+        "name": "gCollisionSweepSphereDispatch"
+      },
+      {
+        "module": "ov001",
+        "section": ".data",
+        "name": "gHudGaugeLayouts"
+      },
+      {
+        "module": "ov001",
+        "section": ".data",
+        "name": "gFieldSpacedColonString"
+      },
+      {
+        "module": "ov001",
+        "section": ".data",
+        "name": "gFieldColonSpaceString"
+      },
+      {
+        "module": "ov001",
+        "section": ".data",
+        "name": "gFieldCopyStringFormat"
+      },
+      {
+        "module": "ov001",
+        "section": ".data",
+        "name": "gFieldJoinThreeStringsFormat"
+      },
+      {
+        "module": "ov001",
+        "section": ".data",
+        "name": "data_ov001_020a0101"
+      },
+      {
+        "module": "ov004",
+        "section": ".data",
+        "name": "data_ov004_02064575"
+      },
+      {
+        "module": "ov013",
+        "section": ".data",
+        "name": "gPanelExitModeResolver"
+      },
+      {
+        "module": "ov013",
+        "section": ".data",
+        "name": "gPanelEntryStateHandler"
+      },
+      {
+        "module": "ov013",
+        "section": ".data",
+        "name": "gPanelMenuStateHandlers"
+      },
+      {
+        "module": "ov013",
+        "section": ".rodata",
+        "name": "data_ov013_020749f4"
+      },
+      {
+        "module": "ov013",
+        "section": ".rodata",
+        "name": "data_ov013_02074a74"
+      },
+      {
+        "module": "ov015",
+        "section": ".rodata",
+        "name": "gWirelessThemes"
+      },
+      {
+        "module": "ov015",
+        "section": ".rodata",
+        "name": "data_ov015_0207a40f"
+      },
+      {
+        "module": "ov022",
+        "section": ".rodata",
+        "name": "MobiClip_DeblockChromaHorizontalEdges"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsTopRecordTableB"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsTopRecordTableC"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsTopRecordTableD"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsTopRecordTableE"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsBottomMode"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsBottomOrder"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsBottomLayout"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsBottomRecordTableA"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsBottomHeader"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsBottomIndexTable"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsBottomRecordTableB"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsSummaryTableA"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsSummaryTableB"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsSummaryState"
+      },
+      {
+        "module": "ov038",
+        "section": ".data",
+        "name": "gResultsSummaryRecordTable"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf521"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf522"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf523"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf524"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf531"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf532"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf533"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf534"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf535"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf545"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf546"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf547"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf548"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf549"
+      },
+      {
+        "module": "ov041",
+        "section": ".rodata",
+        "name": "data_ov041_020cf61d"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c1bc8"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c1c60"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c1e61"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c2360"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c2368"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c2380"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c2cc5"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c2d41"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c322d"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c3275"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c4014"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c4160"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c4c60"
+      },
+      {
+        "module": "ov101",
+        "section": ".data",
+        "name": "data_ov101_020c4fe0"
+      }
+    ],
+    "section_conflicts": []
+  },
+  "failed_units": [
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/RLUnCompReadByCallbackWrite16bit.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/LZ77UnCompReadNormalWrite8bit.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/SoftReset.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/IsDebugger.c",
+      "error": "expected '(' before 'int'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/VBlankIntrWait.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/IntrWait.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/LZ77UnCompReadByCallbackWrite16bit.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/BitUnPack.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/RLUnCompReadNormalWrite8bit.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/CpuFastSet.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/HuffUnCompReadByCallback.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/Halt.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/Div.c",
+      "error": "expected '(' before 's32'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/Mod.c",
+      "error": "expected '(' before 's32'"
+    },
+    {
+      "source": "src/asm_stubs/calls/Entry.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/INITi_DoAutoload.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/calls/OSi_GetAndDisplayContext.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/calls/OSi_SetExContext.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/calls/OSi_DisplayExContext.c",
+      "error": "expected '(' before '{' token"
+    },
+    {
+      "source": "libs/nitro/os/calls/OSi_CountUpTick.c",
+      "error": "'REG_TM0CNT_L_ADDR' undeclared (first use in this function); did you mean 'REG_DIVCNT_ADDR'?"
+    },
+    {
+      "source": "libs/nitro/mi/calls/MIi_CheckDma0SourceAddress.c",
+      "error": "unknown type name 'MIDmaCallback'"
+    },
+    {
+      "source": "libs/nitro/mi/asm_stubs/calls/MI_ReadUncompLZ8.c",
+      "error": "expected '(' before 's32'"
+    },
+    {
+      "source": "libs/nitro/pxi/calls/PXIi_HandlerRecvFifoNotEmpty.c",
+      "error": "'REG_PXI_FIFO_CNT_ERR_MASK' undeclared (first use in this function)"
+    },
+    {
+      "source": "libs/nitro/rtc/calls/RtcCommonCallback.c",
+      "error": "unknown type name 'RTCWork'"
+    },
+    {
+      "source": "libs/nitro/rtc/calls/RTC_GetDayOfWeek.c",
+      "error": "unknown type name 'RTCWeek'"
+    },
+    {
+      "source": "libs/nitro/spi/calls/PMi_SetLED.c",
+      "error": "unknown type name 'PMLEDStatus'; did you mean 'WMStatus'?"
+    },
+    {
+      "source": "libs/nitro/spi/calls/PM_SetBackLight.c",
+      "error": "unknown type name 'PMLCDTarget'"
+    },
+    {
+      "source": "libs/nitro/spi/calls/PM_DeletePreSleepCallback.c",
+      "error": "unknown type name 'PMSleepCallbackInfo'"
+    },
+    {
+      "source": "libs/nitro/spi/calls/PM_DeletePostSleepCallback.c",
+      "error": "unknown type name 'PMSleepCallbackInfo'"
+    },
+    {
+      "source": "src/calls/WM_StartMP.c",
+      "error": "'WM_MP_TMP_PARAM_FREQUENCY' undeclared (first use in this function)"
+    },
+    {
+      "source": "src/calls/CTRDGi_InitModuleInfo.c",
+      "error": "'REG_OS_PAUSE_CHK_MASK' undeclared (first use in this function)"
+    },
+    {
+      "source": "libs/nns/fnd/calls/AllocatorAllocForSDKHeap.c",
+      "error": "unknown type name 'OSArenaId'"
+    },
+    {
+      "source": "libs/nns/fnd/calls/AllocatorFreeForSDKHeap.c",
+      "error": "unknown type name 'OSArenaId'"
+    },
+    {
+      "source": "libs/nns/gfd/calls/NNS_GfdDumpFrmTexVramManager.c",
+      "error": "unknown type name 'NNSGfdFrmTexVramDebugDumpCallBack'"
+    },
+    {
+      "source": "libs/nns/gfd/calls/NNS_GfdDumpFrmTexVramManagerEx.c",
+      "error": "unknown type name 'NNSGfdFrmTexRegionState'; did you mean 'NNSGfdFrmTexVramState'?"
+    },
+    {
+      "source": "libs/nns/gfd/calls/NNS_GfdDumpFrmPlttVramManagerEx.c",
+      "error": "unknown type name 'NNSGfdFrmPlttVramManager'"
+    },
+    {
+      "source": "libs/nns/gfd/calls/NNS_GfdSetFrmPlttVramState.c",
+      "error": "unknown type name 'NNSGfdFrmPlttVramManager'"
+    },
+    {
+      "source": "src/calls/NNS_G2dMakeCellToOams.c",
+      "error": "conflicting types for 'MtxFx22'; have 'struct MtxFx22'"
+    },
+    {
+      "source": "libs/nns/g2d/calls/GetCharIndex1D.c",
+      "error": "expected '(' before '{' token"
+    },
+    {
+      "source": "libs/nns/g2d/calls/NNS_G2dCharCanvasInitForOBJ1D.c",
+      "error": "expected '(' before '{' token"
+    },
+    {
+      "source": "libs/nns/g3d/calls/NNS_G3dGetCurrentMtx.c",
+      "error": "static declaration of 'G3_PushMtx' follows non-static declaration"
+    },
+    {
+      "source": "libs/nns/snd/calls/NNS_SndPlayerSetAllocatableChannel.c",
+      "error": "'NNSSndPlayer' has no member named 'allocChBitFlag'"
+    },
+    {
+      "source": "libs/nns/snd/auto/NNS_SndHandleReleaseSeq.c",
+      "error": "redefinition of 'NNS_SndHandleIsValid'"
+    },
+    {
+      "source": "libs/nns/snd/auto/NNS_SndPlayerSetInitialVolume.c",
+      "error": "redefinition of 'NNS_SndHandleIsValid'"
+    },
+    {
+      "source": "libs/nns/snd/calls/NNS_SndHeapDestroy.c",
+      "error": "unknown type name 'NNSFndHeapHandle'; did you mean 'NNSSndHeapHandle'?"
+    },
+    {
+      "source": "libs/nns/snd/calls/NNS_SndArcLoadSeq.c",
+      "error": "unknown type name 'NNSSndArcLoadResult'"
+    },
+    {
+      "source": "libs/nns/snd/calls/NNS_SndArcLoadSeqArc.c",
+      "error": "unknown type name 'NNSSndArcLoadResult'"
+    },
+    {
+      "source": "libs/nns/snd/calls/NNS_SndArcLoadBank.c",
+      "error": "unknown type name 'NNSSndArcLoadResult'"
+    },
+    {
+      "source": "libs/nns/snd/calls/LoadSeq.c",
+      "error": "unknown type name 'NNSSndArc'"
+    },
+    {
+      "source": "libs/nns/snd/calls/LoadSeqArc.c",
+      "error": "unknown type name 'NNSSndArc'"
+    },
+    {
+      "source": "libs/nns/snd/calls/LoadBank.c",
+      "error": "unknown type name 'NNSSndArc'"
+    },
+    {
+      "source": "libs/nns/snd/calls/LoadWaveArc.c",
+      "error": "unknown type name 'NNSSndArc'"
+    },
+    {
+      "source": "libs/nns/snd/calls/BankDisposeCallback.c",
+      "error": "unknown type name 'NNSSndArc'"
+    },
+    {
+      "source": "libs/nns/snd/calls/WaveArcDisposeCallback.c",
+      "error": "unknown type name 'NNSSndArc'"
+    },
+    {
+      "source": "libs/nns/snd/calls/StrmCallback_2.c",
+      "error": "unknown type name 'OSThreadQueue'"
+    },
+    {
+      "source": "libs/nns/snd/calls/OpenFileStream.c",
+      "error": "unknown type name 'FSFile'"
+    },
+    {
+      "source": "libs/nns/snd/calls/StrmThread.c",
+      "error": "unknown type name 'NNSSndStrmPlayer'; did you mean 'NNSSndSeqPlayer'?"
+    },
+    {
+      "source": "src/asm_stubs/calls/_dmul.c",
+      "error": "expected '(' before 'double'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_d2f.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_dflt.c",
+      "error": "expected '(' before 'double'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_dgr.c",
+      "error": "expected '(' before 'int'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_dleq.c",
+      "error": "expected '(' before 'int'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_fgeq.c",
+      "error": "expected '(' before 'int'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_fgr.c",
+      "error": "expected '(' before 'int'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_fleq.c",
+      "error": "expected '(' before 'int'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_fls.c",
+      "error": "expected '(' before 'int'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_feq.c",
+      "error": "expected '(' before 'int'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_f2d.c",
+      "error": "expected '(' before 'double'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_ll_sfrom_f.c",
+      "error": "expected '(' before 'long'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_fflt.c",
+      "error": "expected '(' before 'float'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_ffltu.c",
+      "error": "expected '(' before 'float'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_ffix.c",
+      "error": "expected '(' before 'int'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_ffixu.c",
+      "error": "expected '(' before 'unsigned'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_dfix.c",
+      "error": "expected '(' before 'int'"
+    },
+    {
+      "source": "src/asm_stubs/calls/MSL_Sqrt.c",
+      "error": "expected '(' before 'double'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_fmul.c",
+      "error": "expected '(' before 'float'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_fdiv.c",
+      "error": "expected '(' before 'float'"
+    },
+    {
+      "source": "src/asm_stubs/calls/_ddiv.c",
+      "error": "expected '(' before 'double'"
+    },
+    {
+      "source": "src/calls/GetBGExtPlttSlot_0202aef8.c",
+      "error": "unknown type name 'NNSG2dBGExtPlttSlot'"
+    },
+    {
+      "source": "src/calls/NNSi_G3dFuncSbc_BB.c",
+      "error": "conflicting types for 'MtxFx43'; have 'struct <anonymous>'"
+    },
+    {
+      "source": "src/calls/NNSi_G3dFuncSbc_ENVMAP.c",
+      "error": "'REG_G3_TEXIMAGE_PARAM_TGEN_MASK' undeclared (first use in this function)"
+    },
+    {
+      "source": "src/calls/NNSi_G3dFuncSbc_PRJMAP.c",
+      "error": "'REG_G3_TEXIMAGE_PARAM_TGEN_MASK' undeclared (first use in this function)"
+    },
+    {
+      "source": "src/calls/StartSoundStreamAtOffset.c",
+      "error": "unknown type name 'NNSSndStrmHandle'; did you mean 'NNSSndHandle'?"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/calls/OS_IrqHandler.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/OS_IrqHandler_ThreadSwitch.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/calls/OSi_DoBoot.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/auto/func_01ff840c.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "libs/nitro/os/asm_stubs/calls/OSi_ReloadRomData.c",
+      "error": "expected '(' before '{' token"
+    },
+    {
+      "source": "src/calls/Boot_ReadRom.c",
+      "error": "unknown type name 'OSThreadQueue'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff88c4.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8ad8.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8b7c.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8bb8.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8c50.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8ce8.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8d80.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8dc8.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8e84.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8ec0.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8f5c.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff8ff8.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/asm_stubs/calls/func_01ff9094.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/overlays/ov001/calls/ConfigureFieldBgLayers.c",
+      "error": "'REG_BG3CNT_ADDR' undeclared (first use in this function); did you mean 'REG_DIVCNT_ADDR'?"
+    },
+    {
+      "source": "src/overlays/ov001/calls/OpenMessageWindowLayers.c",
+      "error": "'REG_BG0CNT_ADDR' undeclared (first use in this function); did you mean 'REG_DIVCNT_ADDR'?"
+    },
+    {
+      "source": "src/overlays/ov001/calls/SetModelMaterialPolygonId.c",
+      "error": "redefinition of 'NNS_G3dGetResDataByIdx'"
+    },
+    {
+      "source": "src/overlays/ov002/calls/StampContextDateTime.c",
+      "error": "unknown type name 'RTCDate'"
+    },
+    {
+      "source": "src/overlays/ov003/calls/MoviePlayer_SetupDisplay.c",
+      "error": "unknown type name 'GXDispMode'"
+    },
+    {
+      "source": "src/overlays/ov015/calls/WH_StateInStartScan.c",
+      "error": "expected '(' before '{' token"
+    },
+    {
+      "source": "src/overlays/ov059/calls/Actor_Draw.c",
+      "error": "'NNS_G3D_RENDEROBJ_FLAG_RECORD' undeclared (first use in this function); did you mean 'NNS_G3D_RENDEROBJ_FLAG_HINT_OBSOLETE'?"
+    },
+    {
+      "source": "src/overlays/ov059/calls/Actor_InitNodeCaptureCallback.c",
+      "error": "unknown type name 'NNSG3dSbcCallBackTiming'; did you mean 'NNSG3dSbcCallBackFunc'?"
+    },
+    {
+      "source": "src/overlays/ov059/calls/Actor_CaptureNodeMatrix.c",
+      "error": "conflicting types for 'MtxFx33'; have 'union MtxFx33_'"
+    },
+    {
+      "source": "src/overlays/ov073/calls/HandleSlotListInput.c",
+      "error": "'REG_POWCNT_ADDR' undeclared (first use in this function); did you mean 'REG_DIVCNT_ADDR'?"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__DSProt_DetectFlashcart.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__DSProt_DetectNotFlashcart.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__DSProt_DetectEmulator.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__DSProt_DetectNotEmulator.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__DSProt_DetectDummy.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__DSProt_DetectNotDummy.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__sinit_ov104_020d2028.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_Integrity_MACOwner_IsBad.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_Integrity_MACOwner_IsGood.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_Integrity_ROMTest_IsBad.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_Integrity_ROMTest_IsGood.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__sinit_ov104_020d25d0.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/overlays/ov104/calls/Encryptor_DecodeFunctionTable.c",
+      "error": "expected '(' before '{' token"
+    },
+    {
+      "source": "src/overlays/ov104/calls/Encryptor_DecryptFunction.c",
+      "error": "expected '(' before '{' token"
+    },
+    {
+      "source": "src/overlays/ov104/calls/Encryptor_EncryptFunction.c",
+      "error": "expected '(' before '{' token"
+    },
+    {
+      "source": "src/overlays/ov104/calls/Encryptor_DecryptionWrapperFragment.c",
+      "error": "expected '(' before '{' token"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__sinit_ov104_020d2958.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_MACOwner_IsBad.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_MACOwner_IsGood.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_ROMUtil_CRC32.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_ROMTest_IsBad.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_ROMTest_IsGood.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_Dummy_IsBad.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/RunEncrypted_Dummy_IsGood.c",
+      "error": "expected '(' before 'u32'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__sinit_ov104_020d31fc.c",
+      "error": "expected '(' before 'void'"
+    },
+    {
+      "source": "src/overlays/ov104/asm_stubs/calls/__sinit_ov104_020d36b4.c",
+      "error": "expected '(' before 'void'"
+    }
+  ],
+  "checks": [
+    "ARM32 ABI/layout assertions; 483 BSS/DTCM aliases",
+    "105 overlay banks and 4 DTCM initializer sizes",
+    "overlay reload/unload, constructors/destructors and RAM mirrors",
+    "real IRQ registration and OS_WaitIrq flags",
+    "tick origin, rebase and wrap",
+    "BIOS CRC16 against ROM header and integer square-root boundaries",
+    "aggregate lifetime/single evaluation and MSL strings",
+    "FAT/INFO getters and filesystem state/string aliases",
+    "ARM32 per-section data order and 2-byte table alignment",
+    "C/C++ GX forwarding and VRAM cleanup",
+    "real Re:coded vector normalize with Days DIV/SQRT backend",
+    "existing Days gx3d test",
+    "105 absolute overlay IDs and empty main constructor terminator",
+    "Re:coded clear32 partial words, matrix conversion and overlap",
+    "original animation controller behavior and ARM32 cell/SRT ABI",
+    "SHA-1 against hashlib and SDK sort workspace/edge cases",
+    "ARM data alias relocation, owner and section checks; real camera alias equality",
+    "Original OAM head selection with/without bounds; ARM32 extended-cell layouts; main/ov021 wrapper target and offset checks",
+    "Original affine/256x16 BG controls with adapted register table: 131072 cases and ARM32 enum ABI",
+    "NFTR version and FINF dispatch, ARM32 layout and standalone runtime-game ARM compilation",
+    "Runtime ARM relocations from Vita main to kh_game_run and from runtime to memory preparation and NitroMain, all four defined in partial ELF"
+  ],
+  "resolved_data_aliases": [
+    {
+      "name": "gCameraLayerIdsByMode",
+      "address": 34354112,
+      "source": "src/ov046/data/Alias_gCameraLayerIdsByMode.s",
+      "module": "ov046",
+      "target": "gCameraLayerIds",
+      "owner": "src/ov046/data/gCameraLayerIds.c"
+    }
+  ]
+}
