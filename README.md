@@ -107,7 +107,40 @@ Find the VPK in `build/VPK/`.
 ## Credits
 
 - **galetote** — PS Vita port.
-- [@Rinnegatamante](https://github.com/Rinnegatamante) — vitaGL.
-- [@vitasdk](https://github.com/vitasdk) and contributors — VitaSDK.
-- [@Yokimitsuro](https://github.com/Yokimitsuro) and
+- **khdays-vita contributors** — base port platform, tests, and tools.
+- **kh-recoded-decomp contributors**, including
+  [@Yokimitsuro](https://github.com/Yokimitsuro) and
   [@ricky074game](https://github.com/ricky074game) — Re:coded decompilation.
+- [@Rinnegatamante](https://github.com/Rinnegatamante) — vitaGL and vitaShaRK.
+- **bythos14** — SceShaccCgExt and kubridge.
+- [TheOfficialFloW](https://github.com/TheOfficialFloW) — kubridge and taiHEN.
+- [yifanlu](https://github.com/yifanlu) — taiHEN.
+- [@vitasdk](https://github.com/vitasdk) and contributors — VitaSDK, toolchain,
+  and mathneon.
+- **Sean Barrett** and contributors — stb_image.
+- [ggdrn](https://github.com/ggdrn) — Steam cutscene extractor.
+
+## Licenses
+
+This repository does not use one license for all files. Each part keeps its
+own terms:
+
+- **Port source (`kh-re-coded-vita/`):** parts are derived from khdays-vita and
+  keep their original notices. See
+  [kh-re-coded-vita/THIRD_PARTY_NOTICES.md](kh-re-coded-vita/THIRD_PARTY_NOTICES.md)
+  for where each part came from. No new license is assigned to inherited code.
+- **Re:coded decompilation (separate dependency, not stored here):** root MIT
+  License, Copyright (c) 2026 kh-recoded-decomp contributors. The European tree
+  is CC0 1.0 Universal. See the decompilation's `LICENSE`, `eu/LICENSE`, and
+  `eu/THIRD_PARTY_NOTICES.md`.
+- **vitaGL:** LGPL-3.0.
+- **vitaShaRK:** LGPL-3.0.
+- **SceShaccCgExt:** LGPL-2.1.
+- **taiHEN:** MIT.
+- **kubridge, mathneon:** see their upstream projects for license terms.
+- **VitaSDK and toolchain:** MIT.
+- **stb_image:** dual license, MIT or public domain (Unlicense). The license
+  text is in `kh-re-coded-vita/platform/compat/stb_image.h`.
+- **Game content and trademarks:** *Kingdom Hearts Re:coded* belongs to Square
+  Enix and Disney. This repository and its releases do not include game data,
+  game code, ROM dumps, or Sony system modules. You must supply your own dump.
