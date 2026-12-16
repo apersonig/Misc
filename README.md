@@ -111,6 +111,8 @@ Find the VPK in `build/VPK/`.
 - **kh-recoded-decomp contributors**, including
   [@Yokimitsuro](https://github.com/Yokimitsuro) and
   [@ricky074game](https://github.com/ricky074game) — Re:coded decompilation.
+  See [Code used from the Re:coded decompilation](#code-used-from-the-recoded-decompilation)
+  for the exact files and parts used.
 - [@Rinnegatamante](https://github.com/Rinnegatamante) — vitaGL and vitaShaRK.
 - **bythos14** — SceShaccCgExt and kubridge.
 - [TheOfficialFloW](https://github.com/TheOfficialFloW) — kubridge and taiHEN.
@@ -119,6 +121,95 @@ Find the VPK in `build/VPK/`.
   and mathneon.
 - **Sean Barrett** and contributors — stb_image.
 - [ggdrn](https://github.com/ggdrn) — Steam cutscene extractor.
+
+## Code used from the Re:coded decompilation
+
+The base decompilation is
+[kh-recoded-decomp/kh-recoded-decomp](https://github.com/kh-recoded-decomp/kh-recoded-decomp).
+It is a separate project. This repository does not store its source or any game
+code.
+
+### Compiled game code (not stored in this repository)
+
+- **Source:** the EU (`BK9P`) tree of `kh-recoded-decomp`, pinned in
+  `DECOMP_COMMIT` to commit `9ea79d1353b6a9a72c6f71f31d6f399e471b836c`.
+  `tools/setup_decomp.py` exports that commit from the local
+  `../kh-recoded-decomp` checkout with `git archive` into `build/decomp`, which
+  Git ignores.
+- **Used in the VPK:** all compiled game code. This is the ARM9 main code, ITCM
+  entry points, the 105 overlays, and the reconstructed data, including DTCM
+  data. The linked build has 108 modules.
+- **Calls from port code:** the port calls decomp routines directly.
+  `NitroMain` is the decomp `main` renamed. `OSi_RescheduleThread` (the
+  scheduler choice) is compiled from the decomp. The game loop, overlay loading,
+  file loading, menu states, saves, and Tag Mode run decomp routines.
+- **Changes:** build tools write changed copies of decomp files to
+  `build/native/adapted`. The `build/decomp` copy stays unchanged.
+
+### Port files that use decomp definitions
+
+All paths are under `kh-re-coded-vita/platform/compat/recoded/` unless noted.
+These files are port-written adapters. They hold type layouts, constants,
+macros, and small helpers that use definitions recovered from the EU decomp
+tree (CC0). Only the decomp-derived definitions keep CC0 1.0. The game
+functions they describe stay in the decomp.
+
+| File | Part used from the decomp |
+| --- | --- |
+| `../kh_hw_map.h` | `KH_HW` address map used by decomp sources under `PLATFORM_VITA`, declared by the decomp's `include/nitro/kh_hw.h`. |
+| `abi.h` | `OS_RestoreInterrupts` declarations and the `eu/libs/nitro/os/os_interrupt_state.h` return shape. |
+| `nitro/types.h` | Base Nitro types from EU `nitro/types.h`, with DS 4-byte alignment for `u64` and `s64`. |
+| `nitro/os.h` | `OSIrqFunction` and the IRQ callback layout from `include/nitro/os.h`. |
+| `nitro/hw.h` | `REG_BG0CNT_ADDR` to `REG_BG3CNT_ADDR` and `REG_POWCNT_ADDR` from `include/nitro/hw.h`, plus DIV/SQRT register views. |
+| `nitro/kh_hw.h` | `KH_GX_CMD` wrapper for GX register stores in adapted decomp sources, declared in the decomp's `include/nitro/kh_hw.h`. |
+| `nitro/pm_sync_view.h` | `PMCallback`, `PMLCDTarget`, backlight, and LED types from `include/nitro/spi.h` and `eu/libs/nitro/spi/pm_power_internal.h`. |
+| `nitro/recoded_ctrdg_boot.h` | Boot and cartridge constants from `include/nitro/hw.h` and `include/nitro/ctrdg.h`. |
+| `nnsys/animation_view.h` | Animation cell types from `include/nnsys/g2d.h` and the reconstructed `SetAnimCtrlCurrentFrameImpl_` body. |
+| `nnsys/archive_view.h` | Sound-archive read-only views from EU `libs/nns/snd/sndarc_internal.h`. |
+| `nnsys/background_view.h` | Background and GX enum values from `include/nitro/gx.h` and `include/nnsys/g2d.h`. |
+| `nnsys/font_binary_view.h` | Font binary file and block layout from `include/nnsys/g2d.h`. |
+| `nnsys/frame_vram_view.h` | `NNSGfdFrmPlttVramManager` layout and debug callback declaration from `include/nnsys/gfd.h` and the EU frame VRAM manager. |
+| `nnsys/g2d.h` | `NNSG2dCharaColorMode`, `NNSG2dGlyph`, and `NNSiG2dCharCanvasVTable` from `include/nnsys/g2d.h`. |
+| `nnsys/gfd.h` | `NNSGfdVramTransferTask` and `NNSGfdVramTransferTaskQueue` from `include/nnsys/gfd.h`, also present in Days. |
+| `nnsys/sound_loader_view.h` | Sound-archive loader constants from EU `libs/nns/snd/sndarc_loader_internal.h`. |
+| `runtime/fx_mul.c` | `FX_MUL` fixed-point multiply, matching `include/nitro/fx.h`. |
+| `runtime/sdk_heap.c` | `NNSFndAllocator` layout from `include/nnsys/fnd.h` and the two SDK heap allocator calls from EU `libs/nns/fnd/calls/AllocatorAllocForSDKHeap.c`. |
+
+The scripts below rewrite generated copies only. They contain no decomp code.
+Each rule was checked against EU machine code or ABI checks:
+
+- `tools/prepare_native_abi.py` creates the include overrides.
+- `tools/portable_rewrites.py` converts CodeWarrior syntax (`define_section`,
+  address-of results, MSL pointer steps, bitfields) for GCC.
+- `tools/graphics_rewrites.py` applies the GX command and VRAM sync pass
+  adapted from Days.
+- `tools/arity_fixes.py`, `tools/zero_arg_fixes.py`, and
+  `tools/float_abi_fixes.py` restore arguments that mwcc passed in registers or
+  classes that differ from the Vita ABI.
+- `tools/pointer_fixes.py` fixes raw DS addresses and packed handles.
+- `tools/overlay_target_fixes.py` and `tools/ovdisp.py` fix calls to addresses
+  shared by several overlays.
+- `tools/dsprot_rewrites.py` adapts the EU ov104 call entries and cartridge
+  reads.
+- `tools/reviewed_source_fixes.py` applies the reviewed fixes together.
+- `tools/native_data_order.py` and `tools/native_data_alias.py` set data order
+  and data aliases during the link.
+
+### Not from the Re:coded decompilation
+
+- `platform/compat/recoded/nnsys/fnd.h` is reused from
+  `khdays-decomp/include/nnsys/fnd.h` (CC0), not from the Re:coded decomp.
+- `platform/compat/stb_image.h` is stb_image, not from the game.
+- The `platform/` runtime, graphics, audio, input, file-system, card, backup,
+  save, mod, menu, and crash code comes from khdays-vita and port work.
+  `platform/audio/snd7.c` follows the NitroSDK ARM7 sound driver, not Re:coded
+  game code.
+- `platform/nitro/asm_replacements.c` and the other backend replacements are
+  native C written for the port for library routines that the decomp keeps as
+  CodeWarrior assembly.
+- `reference/days/` comes from khdays-vita.
+- Port menus, mods, Local Tag cards, setup checks, save safety, logs, and crash
+  reports are port features. They call decomp routines where needed.
 
 ## Licenses
 
