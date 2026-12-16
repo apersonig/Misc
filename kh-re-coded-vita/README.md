@@ -8,9 +8,9 @@ your own cartridge dump at runtime.
 
 ## Install on PS Vita
 
-This source tree is version 0.9.1. It adds data mods, offline Avatar Tag cards,
+This source tree is version 1.0.0. It adds data mods, offline Avatar Tag cards,
 and a fix for the mod loader lock that blocked the first read of a modded file.
-See the [0.9.1 release notes](docs/releases/v0.9.1.md),
+See the [1.0.0 release notes](docs/releases/v1.0.0.md),
 the [0.9.0 release notes](docs/releases/v0.9.0.md), the
 [0.8.0 release notes](docs/releases/v0.8.0.md), and the
 [0.7.0 release notes](docs/releases/v0.7.0.md).

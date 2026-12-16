@@ -9,16 +9,16 @@ vitaGL draws the graphics on the Vita GPU. The port reads game data from your
 own cartridge dump at runtime. No game data or game code is stored in this
 repository.
 
-## Current version: 0.9.1
+## Current version: 1.0
 
-Version 0.9.1 fixes a bug in the data mod loader. In 0.9.0, the loader created
+Version 1.0.0 fixes a bug in the data mod loader. In 0.9.0, the loader created
 its file lock already locked. The first read of a modded file then blocked
 forever. This caused two problems when a mod replaced menu text:
 
 - The title screen stayed in English.
 - The Avatar menu (save select) showed a black screen.
 
-Version 0.9.1 creates the lock unlocked. Modded files now load, and the title
+Version 1.0.0 creates the lock unlocked. Modded files now load, and the title
 text and Avatar menu work with data mods.
 
 ## Install on PS Vita
@@ -26,7 +26,7 @@ text and Avatar menu work with data mods.
 1. Use a PS Vita with homebrew enabled and VitaShell. Set up the shader
    compiler (`libshacccg.suprx`). Follow the
    [vitaGL setup instructions](https://github.com/Rinnegatamante/vitaGL#prerequisites).
-2. Copy `recoded_v0.9.1.vpk` to the Vita over USB or FTP. Open the file in
+2. Copy `recoded_v1.0.0.vpk` to the Vita over USB or FTP. Open the file in
    VitaShell to install it.
 3. Create `ux0:data/khrecoded/`. Copy your own European Nintendo DS dump into
    it as `coded.nds`. The cartridge code is `BK9P`. The reference dump has
@@ -74,7 +74,7 @@ Restart the game after changing the icon style.
   recovery. Use **System** > **Backup save** and **Restore save** to copy
   `coded.sav` to `coded.sav.bak` and back.
 
-## Test mod for the 0.9.1 fix
+## Test mod for the 1.0.0 fix
 
 `MenuTest.zip` is a small test mod. Unzip it to `ux0:data/khrecoded/mods/` so
 the folder is `ux0:data/khrecoded/mods/MenuTest`. It replaces the title text,
