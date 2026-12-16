@@ -360,7 +360,7 @@ void kh_mod_init(void)
         return;
     }
     if (s_mutex < 0)
-        s_mutex = sceKernelCreateMutex("kh_mod_fd", 0, 1, NULL);
+        s_mutex = sceKernelCreateMutex("kh_mod_fd", 0, 0, NULL);
 
     sceIoMkdir(KH_MODS_DIR, 0777);
     const SceUID readme = sceIoOpen(KH_MODS_DIR "/README.txt",

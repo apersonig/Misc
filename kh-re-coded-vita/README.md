@@ -8,10 +8,10 @@ your own cartridge dump at runtime.
 
 ## Install on PS Vita
 
-Download the VPK from the [0.8.0 release](https://github.com/ggdrn/kh-re-coded-vita/releases/tag/0.8.0)
-for the last published build. This source tree is version 0.9.0 and adds data
-mods and offline Avatar Tag cards; build it with [Build the VPK](#build-the-vpk).
-See the [0.9.0 release notes](docs/releases/v0.9.0.md), the
+This source tree is version 0.9.1. It adds data mods, offline Avatar Tag cards,
+and a fix for the mod loader lock that blocked the first read of a modded file.
+See the [0.9.1 release notes](docs/releases/v0.9.1.md),
+the [0.9.0 release notes](docs/releases/v0.9.0.md), the
 [0.8.0 release notes](docs/releases/v0.8.0.md), and the
 [0.7.0 release notes](docs/releases/v0.7.0.md).
 
