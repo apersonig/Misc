@@ -1,3 +1,4 @@
+# WARNING: Besides the underlying base used for this project, every new feature added was made entirely with Deepseek.
 # Kingdom Hearts Re:coded for PS Vita
 
 This repository holds the native PS Vita port of *Kingdom Hearts Re:coded*
